@@ -26,6 +26,17 @@ X-Tenant-Id: tenant_2
 Con este valor, la aplicación puede determinar contra qué tenant o esquema debe trabajar.
 
 
+## Como iniciar el proyecto
+
+- Necesitas el proceso/demonio de docker corriendo en background a la hora de subir el aplicativo, la aplicación iniciará el contenedor de postgres. Spring internamente configurara las variables de entorno para conectarse a la base de datos.
+- Ejecutar los comandos:
+   ```bash
+   mvn clean install
+   mvn spring-boot:run
+   ```
+
+
+
 ## Docker Compose
 
 El archivo `docker-compose.yml` define un servicio de PostgreSQL:
@@ -133,87 +144,6 @@ intelliij_request.http
 Este archivo contiene requests HTTP que pueden ejecutarse directamente desde IntelliJ IDEA usando el HTTP Client integrado.
 
 El objetivo de esta carpeta es facilitar las pruebas manuales de la API sin necesidad de usar herramientas externas como Postman o cURL.
-
----
-
-## Requests para `tenant_1`
-
-El archivo incluye requests para consultar, crear y listar personas dentro del tenant `tenant_1`.
-
-### Consultar persona por ID
-
-```http
-GET http://localhost:8080/api/v1/person/1
-X-Tenant-Id: tenant_1
-```
-
-### Crear persona
-
-```http
-POST http://localhost:8080/api/v1/person
-Content-Type: application/json
-X-Tenant-Id: tenant_1
-
-{
-  "firstName": "John",
-  "lastName": "Doe"
-}
-```
-
-### Listar personas
-
-```http
-GET http://localhost:8080/api/v1/person
-X-Tenant-Id: tenant_1
-```
-
----
-
-## Requests para `tenant_2`
-
-También existen requests equivalentes para el tenant `tenant_2`.
-
-### Consultar persona por ID
-
-```http
-GET http://localhost:8080/api/v1/person/1
-X-Tenant-Id: tenant_2
-```
-
-### Crear persona
-
-```http
-POST http://localhost:8080/api/v1/person
-Content-Type: application/json
-X-Tenant-Id: tenant_2
-
-{
-  "firstName": "Carl",
-  "lastName": "Hernandez"
-}
-```
-
-### Listar personas
-
-```http
-GET http://localhost:8080/api/v1/person
-X-Tenant-Id: tenant_2
-```
-
-Estos requests permiten validar que los datos de cada tenant se mantienen separados.
-
----
-
-## Requests comunes
-
-También existe una request para consultar los tenants disponibles:
-
-```http
-GET http://localhost:8080/api/v1/tenant
-X-Tenant-Id: tenant_1
-```
-
-Esto sugiere que la aplicación expone un endpoint para listar los tenants registrados en la base de datos.
 
 ---
 
