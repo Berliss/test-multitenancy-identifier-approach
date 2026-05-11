@@ -1,7 +1,6 @@
-package com.blueskies.testmultitenancyidentifierapproach.configuration;
+package com.blueskies.testmultitenancyidentifierapproach.configuration.multitenancy;
 
 import lombok.RequiredArgsConstructor;
-import lombok.Setter;
 import org.hibernate.cfg.AvailableSettings;
 import org.hibernate.context.spi.CurrentTenantIdentifierResolver;
 import org.springframework.boot.autoconfigure.orm.jpa.HibernatePropertiesCustomizer;
@@ -9,16 +8,23 @@ import org.springframework.stereotype.Component;
 
 import java.util.Map;
 
-@Setter
 @Component
 @RequiredArgsConstructor
-public class TenantIdentifierResolver implements CurrentTenantIdentifierResolver<String>, HibernatePropertiesCustomizer {
+public class MyCurrentTenantIdentifierResolver implements CurrentTenantIdentifierResolver<String>, HibernatePropertiesCustomizer {
 
-    private String currentTenant = "unknown";
+    private static final ThreadLocal<String> CURRENT_TENANT = ThreadLocal.withInitial(() -> "unknown");
+
+    public void setCurrentTenant(String tenant) {
+        CURRENT_TENANT.set(tenant);
+    }
+
+    public void clearCurrentTenant() {
+        CURRENT_TENANT.remove();
+    }
 
     @Override
     public String resolveCurrentTenantIdentifier() {
-        return currentTenant;
+        return CURRENT_TENANT.get();
     }
 
     @Override

@@ -1,9 +1,9 @@
-package com.blueskies.testmultitenancyidentifierapproach.configuration;
+package com.blueskies.testmultitenancyidentifierapproach.configuration.multitenancy;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.cfg.AvailableSettings;
 import org.hibernate.engine.jdbc.connections.spi.MultiTenantConnectionProvider;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.orm.jpa.HibernatePropertiesCustomizer;
 import org.springframework.stereotype.Component;
 
@@ -12,16 +12,17 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Map;
 
-@Component
 @Slf4j
-class ExampleConnectionProvider implements MultiTenantConnectionProvider<String>, HibernatePropertiesCustomizer {
+@RequiredArgsConstructor
+@Component
+class MyMultiTenantConnectionProvider implements MultiTenantConnectionProvider<String>, HibernatePropertiesCustomizer {
 
-    @Autowired
-    DataSource dataSource;
+    private final DataSource dataSource;
+    private static final String PUBLIC_SCHEMA = "PUBLIC";
 
     @Override
     public Connection getAnyConnection() throws SQLException {
-        return getConnection("PUBLIC");
+        return getConnection(PUBLIC_SCHEMA);
     }
 
     @Override
@@ -40,7 +41,7 @@ class ExampleConnectionProvider implements MultiTenantConnectionProvider<String>
     @Override
     public void releaseConnection(String tenantIdentifier, Connection connection) throws SQLException {
         log.info("Release connection for tenant {}", tenantIdentifier);
-        connection.setSchema("PUBLIC");
+        connection.setSchema(PUBLIC_SCHEMA);
         connection.close();
     }
 

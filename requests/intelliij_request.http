@@ -1,0 +1,42 @@
+#TENANT_1 REQUESTS
+### Get person by id on tenant_1
+GET http://localhost:8080/api/v1/person/1
+X-Tenant-Id: tenant_1
+
+### Create person on tenant_1
+POST http://localhost:8080/api/v1/person
+Content-Type: application/json
+X-Tenant-Id: tenant_1
+
+{
+  "firstName": "John",
+  "lastName": "Doe"
+}
+
+### Get all persons on tenant_1
+GET http://localhost:8080/api/v1/person
+X-Tenant-Id: tenant_1
+
+#TENANT_2 REQUESTS
+### Get person by id on tenant_2
+GET http://localhost:8080/api/v1/person/1
+X-Tenant-Id: tenant_2
+
+### Create person on tenant_2
+POST http://localhost:8080/api/v1/person
+Content-Type: application/json
+X-Tenant-Id: tenant_2
+
+{
+  "firstName": "Carl",
+  "lastName": "Hernandez"
+}
+
+### Get all persons on tenant_2
+GET http://localhost:8080/api/v1/person
+X-Tenant-Id: tenant_2
+
+# Common requests
+### Get all available tenants
+GET http://localhost:8080/api/v1/tenant
+X-Tenant-Id: tenant_1
