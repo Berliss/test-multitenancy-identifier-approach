@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: test-multitenancy-identifier-approach
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: 12345678
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: none
